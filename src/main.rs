@@ -1,13 +1,8 @@
-//! Dynamic (subprocess) entrypoint for the mqtt plugin.
-//!
-//! Builds the typed `Plugin` and serves it over the orca socket. The plugin is
-//! a `[[bin]]`, owns no runtime, and reaches orca only through the socket.
 plugin_toolkit::instrument::bootstrap!();
-use mqtt::MqttBackend;
-use plugin_toolkit::plugin::Plugin;
+use plugin_toolkit::plugin::PluginServer;
 
 fn main() -> plugin_toolkit::anyhow::Result<()> {
-    Plugin::named("mqtt")
-        .service(MqttBackend::new("mqtt"))
+    PluginServer::named("mqtt", plugin_toolkit::plugin_version!())
+        .service(mqtt::MqttBackend::new("mqtt"))
         .serve()
 }
