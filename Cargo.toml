@@ -1,6 +1,6 @@
 [package]
 name = "mqtt"
-version = "0.0.0"
+version = "0.0.7"
 license = "LicenseRef-PolyForm-Strict-1.0.0"
 edition = "2021"
 description = "Mosquitto MQTT broker — orca service-backend"
@@ -17,9 +17,6 @@ crate-type = ["rlib"]
 name = "mqtt"
 path = "src/main.rs"
 
-# mqtt is a BACKEND-ONLY orca plugin: zero #[orca_tool]s. It registers a
-# ServiceBackend over the orca socket and reaches the whole orca system
-# through plugin-toolkit alone.
 [dependencies]
 plugin-toolkit = { git = "https://github.com/argyle-labs/orca", branch = "main", package = "orca-plugin-toolkit", default-features = false, features = ["tools", "db"] }
 
